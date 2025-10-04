@@ -1,28 +1,32 @@
 package com.game.main;
 
+import javax.swing.*;
 import java.awt.*;
 import java.awt.image.BufferStrategy;
-import java.io.Serial;
 
 public class Game extends Canvas implements Runnable {
-    @Serial
-    private static final long  serialVersionUID = 1L;
+    private static final long  serialVersionUID = -4522377144181753316L;
 
-    public static final int HEIGHT = 640,  WIDTH = HEIGHT / 12 * 9;
+    public static final int WIDTH = 640,  HEIGHT = WIDTH / 12 * 9;
     private Thread thread;
     private boolean running = false;
 
     private Handler handler;
 
     public Game() {
-        new Window(WIDTH, HEIGHT, "Game", this);
+        Window window = new Window(WIDTH, HEIGHT, "Game", this);
+
+        window.addButton(new JButton("Start"));
 
         handler = new Handler();
+
+        handler.addObject(new Card(100,100,ID.Player));
     }
 
     public synchronized void start() {
         thread = new Thread(this);
         thread.start();
+        running = true;
     }
 
     public synchronized void stop() {
@@ -68,6 +72,7 @@ public class Game extends Canvas implements Runnable {
     }
 
     public void render() {
+        System.out.println("I ran");
         BufferStrategy bs = this.getBufferStrategy();
         if (bs == null) {
             this.createBufferStrategy(3);
@@ -75,7 +80,7 @@ public class Game extends Canvas implements Runnable {
         }
         Graphics g = bs.getDrawGraphics();
 
-        g.setColor(Color.white);
+        g.setColor(Color.black);
         g.fillRect(0, 0, WIDTH, HEIGHT);
 
         handler.render(g);
