@@ -6,25 +6,43 @@ import utils.Coordinates;
 import utils.MyButton;
 
 import java.awt.*;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 import java.awt.image.BufferStrategy;
 import java.nio.file.Paths;
 
 public class Game extends Canvas implements Runnable {
     private static final long  serialVersionUID = -4522377144181753316L;
-
+    int START_BUTTON_WIDTH = 100;
+    int START_BUTTON_HEIGHT = 50;
     public static final int WIDTH = Coordinates.WIDTH,  HEIGHT = Coordinates.HEIGHT;
     private Thread thread;
     private boolean running = false;
 
     private Handler handler;
+    MyButton startButton;
 
     public Game() {
+        //Start Button
+        startButton = new MyButton("Start", START_BUTTON_WIDTH, START_BUTTON_HEIGHT);
+    	
         new Window(WIDTH, HEIGHT, "Game", this);
         
-       //window.addButton(new Button("Start"));
-       
-        handler = new Handler();
+        //add listener
+        addMouseListener(new MouseAdapter() {
+            @Override
+            public void mousePressed(MouseEvent e) {
+                startButton.handleClick(e.getX(), e.getY());
+            }
+        });
         
+        startButton.setOnClick(() -> {
+            System.out.println("Start button clicked!");
+            // e.g. change game state
+        });
+       
+        
+        handler = new Handler();
         Card card = new Card(100,100,10, "hearts", ID.Player);
         card.setImage(Paths.get("assets", "cards", "10_clubs_white.png"));
         handler.addObject(card);
@@ -90,20 +108,14 @@ public class Game extends Canvas implements Runnable {
         g.setColor(Color.black);
         g.fillRect(0, 0, WIDTH, HEIGHT);
         
-        int START_BUTTON_WIDTH = 100;
-        int START_BUTTON_HEIGHT = 50;
+        startButton.render(g);
         
-        //Start Button
-        new MyButton(g, "Start", START_BUTTON_WIDTH, START_BUTTON_HEIGHT);
-
         handler.render(g);
-
         g.dispose();
         bs.show();
     }
 
     public static void main(String[] args) {
-        Game game = new Game();
-        game.start();
+    	new Game();
     }
 }

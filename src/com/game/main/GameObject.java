@@ -1,12 +1,17 @@
 package com.game.main;
 import utils.ImagePanel;
 import java.awt.*;
+import java.awt.image.BufferedImage;
+import java.io.File;
+import java.io.IOException;
 import java.nio.file.Path;
+
+import javax.imageio.ImageIO;
 
 public abstract class GameObject {
     protected int  x, y, value;
     protected String suit;
-    protected ImagePanel image = new ImagePanel();
+    protected BufferedImage image;
     protected ID id;
 
     public GameObject(int x, int y, int value, String suit, ID id) {
@@ -40,12 +45,16 @@ public abstract class GameObject {
     public ID getID() {
         return id;
     }
-    
+
     public void setImage(Path filepath) {
-    	this.image.initialize(String.valueOf(filepath.toAbsolutePath()));
+    	try {
+    	    image = ImageIO.read(new File(String.valueOf(filepath.toAbsolutePath())));
+    	} catch (IOException e) {
+    	    e.printStackTrace();
+    	}
     }
     
-    public ImagePanel getImage() {
+    public BufferedImage getImage() {
     	return this.image;
     }
 
