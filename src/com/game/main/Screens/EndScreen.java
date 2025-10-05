@@ -8,6 +8,10 @@ import com.game.main.Screen;
 
 public class EndScreen implements Screen {
 
+	public EndScreen(Game game, Handler handler) {
+
+	}
+
 	@Override
 	public void tick() {
 		// TODO Auto-generated method stub
@@ -21,7 +25,7 @@ public class EndScreen implements Screen {
 	}
 
 	@Override
-	public void render(Graphics g, Handler handler) {
+	public void render(Game game, Graphics g, Handler handler) {
 		// TODO Auto-generated method stub
 
 	}

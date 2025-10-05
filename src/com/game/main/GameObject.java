@@ -59,6 +59,14 @@ public abstract class GameObject {
 		return this.image;
 	}
 
+	public int getValue() {
+		return this.value;
+	}
+
+	public String getSuit() {
+		return this.suit;
+	}
+
 	public abstract void tick();
 
 	public abstract void render(Graphics g);

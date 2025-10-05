@@ -7,6 +7,6 @@ public interface Screen {
 
 	void handleClick(Game game, Handler handler);
 
-	void render(Graphics g, Handler handler);
+	void render(Game game, Graphics g, Handler handler);
 
 }

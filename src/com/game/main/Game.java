@@ -89,7 +89,7 @@ public class Game extends Canvas implements Runnable {
 		g.setColor(Color.white);
 		g.fillRect(0, 0, WIDTH, HEIGHT);
 
-		currentScreen.render(g, handler);
+		currentScreen.render(this, g, handler);
 
 		g.dispose();
 		bs.show();

@@ -19,8 +19,11 @@ import utils.MyButton;
 public class GameScreen implements Screen {
 	MyButton hitButton;
 	MyButton standButton;
+	MyButton tryAgainButton;
 	Label scoreLabel;
 	Card card;
+	private int playerScore = 0;
+	private int dealerScore = 0;
 
 	public GameScreen(Game game, Handler handler) {
 		hitButton = new MyButton("Hit", Constants.BUTTON_WIDTH, Constants.BUTTON_HEIGHT);
@@ -29,7 +32,10 @@ public class GameScreen implements Screen {
 		standButton = new MyButton("Stand", Constants.BUTTON_WIDTH, Constants.BUTTON_HEIGHT);
 		standButton.addPadding(100, 0, 0, 100);
 
-		scoreLabel = new Label("Score", 600, 0, 0);
+		tryAgainButton = new MyButton("Try Again", Constants.BUTTON_WIDTH, Constants.BUTTON_HEIGHT);
+		tryAgainButton.addPadding(100, 0, 0, 0);
+
+		scoreLabel = new Label("Bust", 600, 0, 30);
 
 		handleClick(game, handler);
 	}
@@ -51,6 +57,7 @@ public class GameScreen implements Screen {
 
 		hitButton.setOnClick(() -> {
 			card = handler.pickCard(ID.Player);
+			playerScore += card.getValue();
 			handler.addObject(card);
 		});
 
@@ -66,15 +73,31 @@ public class GameScreen implements Screen {
 			handler.addObject(card);
 		});
 
+		game.addMouseListener(new MouseAdapter() {
+			@Override
+			public void mousePressed(MouseEvent e) {
+				tryAgainButton.handleClick(e.getX(), e.getY());
+			}
+		});
+
+		tryAgainButton.setOnClick(() -> {
+			game.setScreen(new InitialScreen(game, handler));
+		});
+
 	}
 
 	@Override
-	public void render(Graphics g, Handler handler) {
-		hitButton.render(g, Color.green);
-		standButton.render(g, Color.red);
+	public void render(Game game, Graphics g, Handler handler) {
 
-		scoreLabel.center(g, Coordinates.WIDTH, Coordinates.HEIGHT);
-		scoreLabel.render(g);
+		if (playerScore > 21) {
+			tryAgainButton.render(g, Color.green);
+
+			scoreLabel.center(g, Coordinates.WIDTH, Coordinates.HEIGHT);
+			scoreLabel.render(g);
+		} else {
+			hitButton.render(g, Color.green);
+			standButton.render(g, Color.red);
+		}
 
 		handler.render(g);
 

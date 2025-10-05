@@ -49,11 +49,10 @@ public class InitialScreen implements Screen {
 	}
 
 	@Override
-	public void render(Graphics g, Handler handler) {
+	public void render(Game game, Graphics g, Handler handler) {
 		startButton.render(g, Color.green);
 		startLabel.center(g, Coordinates.WIDTH, Coordinates.HEIGHT);
 		startLabel.render(g);
 
-		handler.render(g);
 	}
 }
