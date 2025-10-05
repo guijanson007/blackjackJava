@@ -3,8 +3,12 @@ package com.game.main;
 import java.awt.Graphics;
 
 public class Card extends GameObject {
-	public Card(int x, int y, int value, String suit, ID id) {
-		super(x, y, value, suit, id);
+	public Card(int value, String suit, ID id) {
+		super(value, suit, id);
+	}
+
+	public Card() {
+		super();
 	}
 
 	public void tick() {
