@@ -14,6 +14,11 @@ public class Handler {
 	private HashMap<Card, Integer> drawnCards = new HashMap<>();
 	private final Random rand = new Random();
 
+	private int playerPosX = 10;
+	private int playerPosY = 0;
+	private int dealerPosX = 10;
+	private int dealerPosY = 150;
+
 	public void tick() {
 		for (int i = 0; i < gameObjects.size(); i++) {
 			GameObject tempObject = gameObjects.get(i);
@@ -36,13 +41,7 @@ public class Handler {
 		gameObjects.remove(object);
 	}
 
-	public void buildDeck() {
-		for (int i = Constants.LOWEST_VALUE; i <= Constants.HIGHEST_VALUE; i++) {
-			this.gameObjects.add(i, new Card());
-		}
-	}
-
-	public Card pickCard() {
+	public Card pickCard(ID id) {
 		boolean isCardValid = false;
 
 		while (!isCardValid) {
@@ -79,13 +78,23 @@ public class Handler {
 				path = Paths.get("assets", "cards", aux);
 			}
 
-			Card card = new Card(cardValue, cardSuit, ID.Player);
+			Card card = new Card(cardValue, cardSuit, id);
 			card.setImage(path);
 
 			if (drawnCards.containsKey(card)) {
 				isCardValid = false;
 			} else {
 				drawnCards.put(card, cardValue);
+				if (id == ID.Player) {
+					card.setX(playerPosX);
+					card.setY(playerPosY);
+					playerPosX += 85;
+				} else {
+					card.setX(dealerPosX);
+					card.setY(dealerPosY);
+					dealerPosX += 85;
+				}
+
 				return card;
 			}
 		}

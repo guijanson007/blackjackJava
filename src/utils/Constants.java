@@ -15,5 +15,6 @@ public final class Constants {
 	public static final int PLAYER_WINS = 1;
 	public static final int DEALER_WINS = 2;
 	public static final int ERROR_EVALUATION = 3;
-
+	public static final int BUTTON_WIDTH = 100;
+	public static final int BUTTON_HEIGHT = 50;
 }

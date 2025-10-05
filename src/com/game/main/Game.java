@@ -3,48 +3,30 @@ package com.game.main;
 import java.awt.Canvas;
 import java.awt.Color;
 import java.awt.Graphics;
-import java.awt.event.MouseAdapter;
-import java.awt.event.MouseEvent;
 import java.awt.image.BufferStrategy;
 
+import com.game.main.Screens.InitialScreen;
+
 import utils.Coordinates;
-import utils.MyButton;
 
 public class Game extends Canvas implements Runnable {
 	private static final long serialVersionUID = -4522377144181753316L;
-	int START_BUTTON_WIDTH = 100;
-	int START_BUTTON_HEIGHT = 50;
-	public static final int WIDTH = Coordinates.WIDTH, HEIGHT = Coordinates.HEIGHT;
+	private int WIDTH = Coordinates.WIDTH, HEIGHT = Coordinates.HEIGHT;
+	private Screen currentScreen;
 	private Thread thread;
 	private boolean running = false;
-	int pos = 5;
-	private Handler handler;
-	MyButton startButton;
+	public Handler handler;
 
 	public Game() {
-		// Start Button
-		startButton = new MyButton("Start", START_BUTTON_WIDTH, START_BUTTON_HEIGHT);
+		// start game
+		handler = new Handler();
+		currentScreen = new InitialScreen(this, handler);
 
 		new Window(WIDTH, HEIGHT, "Game", this);
+	}
 
-		handler = new Handler();
-
-		// add listener
-		addMouseListener(new MouseAdapter() {
-			@Override
-			public void mousePressed(MouseEvent e) {
-				startButton.handleClick(e.getX(), e.getY());
-			}
-		});
-
-		startButton.setOnClick(() -> {
-			System.out.println("Start button clicked!");
-			Card card = handler.pickCard();
-			card.setX(pos);
-			pos += 50;
-			handler.addObject(card);
-		});
-
+	public void setScreen(Screen newScreen) {
+		this.currentScreen = newScreen;
 	}
 
 	public synchronized void start() {
@@ -107,9 +89,8 @@ public class Game extends Canvas implements Runnable {
 		g.setColor(Color.white);
 		g.fillRect(0, 0, WIDTH, HEIGHT);
 
-		startButton.render(g);
+		currentScreen.render(g, handler);
 
-		handler.render(g);
 		g.dispose();
 		bs.show();
 	}
