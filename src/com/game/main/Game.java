@@ -1,26 +1,33 @@
 package com.game.main;
 
 import javax.swing.*;
+
+import utils.Coordinates;
+import utils.MyButton;
+
 import java.awt.*;
 import java.awt.image.BufferStrategy;
+import java.nio.file.Paths;
 
 public class Game extends Canvas implements Runnable {
     private static final long  serialVersionUID = -4522377144181753316L;
 
-    public static final int WIDTH = 640,  HEIGHT = WIDTH / 12 * 9;
+    public static final int WIDTH = Coordinates.WIDTH,  HEIGHT = Coordinates.HEIGHT;
     private Thread thread;
     private boolean running = false;
 
     private Handler handler;
 
     public Game() {
-        Window window = new Window(WIDTH, HEIGHT, "Game", this);
-
-        window.addButton(new JButton("Start"));
-
+        new Window(WIDTH, HEIGHT, "Game", this);
+        
+       //window.addButton(new Button("Start"));
+       
         handler = new Handler();
-
-        handler.addObject(new Card(100,100,ID.Player));
+        
+        Card card = new Card(100,100,10, "hearts", ID.Player);
+        card.setImage(Paths.get("assets", "cards", "10_clubs_white.png"));
+        handler.addObject(card);
     }
 
     public synchronized void start() {
@@ -72,16 +79,22 @@ public class Game extends Canvas implements Runnable {
     }
 
     public void render() {
-        System.out.println("I ran");
         BufferStrategy bs = this.getBufferStrategy();
         if (bs == null) {
             this.createBufferStrategy(3);
             return;
         }
         Graphics g = bs.getDrawGraphics();
-
+        
+        //Menu background
         g.setColor(Color.black);
         g.fillRect(0, 0, WIDTH, HEIGHT);
+        
+        int START_BUTTON_WIDTH = 100;
+        int START_BUTTON_HEIGHT = 50;
+        
+        //Start Button
+        new MyButton(g, "Start", START_BUTTON_WIDTH, START_BUTTON_HEIGHT);
 
         handler.render(g);
 
@@ -90,6 +103,7 @@ public class Game extends Canvas implements Runnable {
     }
 
     public static void main(String[] args) {
-        new Game();
+        Game game = new Game();
+        game.start();
     }
 }

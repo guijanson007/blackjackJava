@@ -3,9 +3,11 @@ package com.game.main;
 import java.awt.*;
 import java.nio.file.Path;
 
+import utils.ImagePanel;
+
 public class Card extends GameObject {
-    public Card(int x, int y, ID id) {
-        super(x,y,id);
+    public Card(int x, int y, int value, String suit, ID id) {
+        super(x, y, value, suit, id);
     }
 
     public void tick() {}

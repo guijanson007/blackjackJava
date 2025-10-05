@@ -37,12 +37,12 @@ public class Window extends Canvas {
         frame.pack();
         frame.setVisible(true);
 
-        game.start();
+        //game.start();
     }
 
-    public void addButton(JButton button) {
+    public void addButton(Button button) {
     	
-    	JPanel buttonPanel = new JPanel(new GridBagLayout()); 
+    	Panel buttonPanel = new Panel(new GridBagLayout()); 
     	button.setPreferredSize(new Dimension(100,30));
 
     	
@@ -53,7 +53,7 @@ public class Window extends Canvas {
     	
     	// Make sure buttonPanel fills the whole game area
     	buttonPanel.setBounds(0, 0, frame.getWidth(), frame.getHeight());
-    	buttonPanel.setOpaque(false);
+    	//buttonPanel.setOpaque(false);
 
     	buttonPanel.add(button, gbc);
     	

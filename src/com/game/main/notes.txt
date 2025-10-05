@@ -1,0 +1,2 @@
+I need to create two phases in which the first one is using SWING
+and after game starts use the GameObjects
