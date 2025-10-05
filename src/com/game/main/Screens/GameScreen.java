@@ -20,12 +20,15 @@ public class GameScreen implements Screen {
 	MyButton hitButton;
 	MyButton standButton;
 	MyButton tryAgainButton;
-	Label scoreLabel;
+	Label bustLabel;
 	Card card;
-	private int playerScore = 0;
-	private int dealerScore = 0;
+	private int playerScore;
+	private int dealerScore;
 
 	public GameScreen(Game game, Handler handler) {
+		this.playerScore = 0;
+		this.dealerScore = 0;
+
 		hitButton = new MyButton("Hit", Constants.BUTTON_WIDTH, Constants.BUTTON_HEIGHT);
 		hitButton.addPadding(100, 0, 100, 0);
 
@@ -35,7 +38,7 @@ public class GameScreen implements Screen {
 		tryAgainButton = new MyButton("Try Again", Constants.BUTTON_WIDTH, Constants.BUTTON_HEIGHT);
 		tryAgainButton.addPadding(100, 0, 0, 0);
 
-		scoreLabel = new Label("Bust", 600, 0, 30);
+		bustLabel = new Label("Bust", 600, 0, 35);
 
 		handleClick(game, handler);
 	}
@@ -69,8 +72,16 @@ public class GameScreen implements Screen {
 		});
 
 		standButton.setOnClick(() -> {
-			card = handler.pickCard(ID.Dealer);
-			handler.addObject(card);
+			while (dealerScore <= 21) {
+				card = handler.pickCard(ID.Dealer);
+				dealerScore += card.getValue();
+				handler.addObject(card);
+				try {
+					Thread.sleep(700);
+				} catch (InterruptedException e1) {
+					e1.printStackTrace();
+				}
+			}
 		});
 
 		game.addMouseListener(new MouseAdapter() {
@@ -81,7 +92,7 @@ public class GameScreen implements Screen {
 		});
 
 		tryAgainButton.setOnClick(() -> {
-			game.setScreen(new InitialScreen(game, handler));
+			game.restart();
 		});
 
 	}
@@ -92,8 +103,8 @@ public class GameScreen implements Screen {
 		if (playerScore > 21) {
 			tryAgainButton.render(g, Color.green);
 
-			scoreLabel.center(g, Coordinates.WIDTH, Coordinates.HEIGHT);
-			scoreLabel.render(g);
+			bustLabel.center(g, Coordinates.WIDTH, Coordinates.HEIGHT);
+			bustLabel.render(g);
 		} else {
 			hitButton.render(g, Color.green);
 			standButton.render(g, Color.red);

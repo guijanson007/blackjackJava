@@ -14,10 +14,17 @@ public class Handler {
 	private HashMap<Card, Integer> drawnCards = new HashMap<>();
 	private final Random rand = new Random();
 
-	private int playerPosX = 10;
-	private int playerPosY = 0;
-	private int dealerPosX = 10;
-	private int dealerPosY = 150;
+	private int playerPosX;
+	private int playerPosY;
+	private int dealerPosX;
+	private int dealerPosY;
+
+	public Handler() {
+		playerPosX = 10;
+		playerPosY = 0;
+		dealerPosX = 10;
+		dealerPosY = 150;
+	}
 
 	public void tick() {
 		for (int i = 0; i < gameObjects.size(); i++) {
@@ -78,6 +85,10 @@ public class Handler {
 				path = Paths.get("assets", "cards", aux);
 			}
 
+			if (cardValue > 10) {
+				cardValue = 10;
+			}
+
 			Card card = new Card(cardValue, cardSuit, id);
 			card.setImage(path);
 
@@ -100,4 +111,22 @@ public class Handler {
 		}
 		return null;
 	}
+
+	public void resetDeck() {
+		drawnCards.clear();
+		gameObjects.clear();
+		playerPosX = 10;
+		playerPosY = 0;
+		dealerPosX = 10;
+		dealerPosY = 150;
+	}
+
+	public int determineWinner(int playerScore, int dealerScore) {
+		if (playerScore >= dealerScore || playerScore == 21) {
+			return Constants.PLAYER_WINS;
+		} else {
+			return Constants.DEALER_WINS;
+		}
+	}
+
 }

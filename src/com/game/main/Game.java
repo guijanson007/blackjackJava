@@ -16,13 +16,13 @@ public class Game extends Canvas implements Runnable {
 	private Thread thread;
 	private boolean running = false;
 	public Handler handler;
+	Window window;
 
 	public Game() {
-		// start game
 		handler = new Handler();
 		currentScreen = new InitialScreen(this, handler);
 
-		new Window(WIDTH, HEIGHT, "Game", this);
+		window = new Window(WIDTH, HEIGHT, "Game", this);
 	}
 
 	public void setScreen(Screen newScreen) {
@@ -42,6 +42,15 @@ public class Game extends Canvas implements Runnable {
 		} catch (InterruptedException e) {
 			e.printStackTrace();
 		}
+	}
+
+	public void restart() {
+		// If you have a deck or other systems:
+		handler.resetDeck();
+
+		// Go back to initial screen
+		setScreen(new InitialScreen(this, handler));
+		window.repaint();
 	}
 
 	public void run() {
@@ -90,7 +99,6 @@ public class Game extends Canvas implements Runnable {
 		g.fillRect(0, 0, WIDTH, HEIGHT);
 
 		currentScreen.render(this, g, handler);
-
 		g.dispose();
 		bs.show();
 	}

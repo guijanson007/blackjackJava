@@ -15,8 +15,6 @@ public class Card extends GameObject {
 	}
 
 	public void render(Graphics g) {
-		// g.setColor(Color.RED);
-		// g.fillRect(x,y,32,32);
 		g.drawImage(image, x, y, null);
 	}
 

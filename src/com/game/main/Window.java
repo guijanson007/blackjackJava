@@ -25,4 +25,8 @@ public class Window extends Canvas {
 		frame.setVisible(true);
 		game.start();
 	}
+
+	public void repaintWindow() {
+		frame.removeAll();
+	}
 }
