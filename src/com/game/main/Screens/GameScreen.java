@@ -47,6 +47,9 @@ public class GameScreen implements Screen {
 
 	@Override
 	public void handleClick(Game game, Handler handler) {
+		// Prevent multiple listener stacking
+		game.clearAllListeners();
+
 		game.addMouseListener(new MouseAdapter() {
 			@Override
 			public void mousePressed(MouseEvent e) {

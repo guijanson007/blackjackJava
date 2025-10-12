@@ -7,7 +7,6 @@ import java.awt.event.MouseEvent;
 
 import com.game.main.Game;
 import com.game.main.Handler;
-import com.game.main.Screen;
 
 import utils.Constants;
 import utils.Coordinates;
@@ -36,6 +35,8 @@ public class InitialScreen implements Screen {
 
 	@Override
 	public void handleClick(Game game, Handler handler) {
+		game.clearAllListeners();
+
 		game.addMouseListener(new MouseAdapter() {
 			@Override
 			public void mousePressed(MouseEvent e) {

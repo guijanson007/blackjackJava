@@ -1,4 +1,7 @@
-package com.game.main;
+package com.game.main.Screens;
+
+import com.game.main.Game;
+import com.game.main.Handler;
 
 import java.awt.Graphics;
 

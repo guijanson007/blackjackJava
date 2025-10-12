@@ -4,7 +4,6 @@ import java.awt.Graphics;
 
 import com.game.main.Game;
 import com.game.main.Handler;
-import com.game.main.Screen;
 
 public class EndScreen implements Screen {
 

@@ -7,6 +7,7 @@ import java.awt.image.BufferStrategy;
 
 import com.game.main.Screens.InitialScreen;
 
+import com.game.main.Screens.Screen;
 import utils.Coordinates;
 
 public class Game extends Canvas implements Runnable {
@@ -44,12 +45,17 @@ public class Game extends Canvas implements Runnable {
 		}
 	}
 
+	public void clearAllListeners() {
+		for (var listener : this.getMouseListeners()) {
+			this.removeMouseListener(listener);
+		}
+	}
+
 	public void restart() {
-		// If you have a deck or other systems:
-		handler.resetDeck();
-		window.repaint();
+		handler = new Handler();
 		// Go back to initial screen
 		setScreen(new InitialScreen(this, handler));
+		window.repaint();
 	}
 
 	public void run() {
