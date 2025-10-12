@@ -5,11 +5,7 @@ import java.awt.Graphics;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 
-import com.game.main.Card;
-import com.game.main.Game;
-import com.game.main.Handler;
-import com.game.main.ID;
-import com.game.main.Screen;
+import com.game.main.*;
 
 import utils.Constants;
 import utils.Coordinates;
@@ -20,15 +16,14 @@ public class GameScreen implements Screen {
 	MyButton hitButton;
 	MyButton standButton;
 	MyButton tryAgainButton;
-	Label bustLabel;
+	Label dealerWinsLabel;
+	Label playerWinsLabel;
 	Card card;
-	private int playerScore;
-	private int dealerScore;
+	Hand playerHand = new Hand(ID.Player);
+	Hand dealerHand = new Hand(ID.Dealer);
+	WinningConditions winner;
 
 	public GameScreen(Game game, Handler handler) {
-		this.playerScore = 0;
-		this.dealerScore = 0;
-
 		hitButton = new MyButton("Hit", Constants.BUTTON_WIDTH, Constants.BUTTON_HEIGHT);
 		hitButton.addPadding(100, 0, 100, 0);
 
@@ -38,7 +33,8 @@ public class GameScreen implements Screen {
 		tryAgainButton = new MyButton("Try Again", Constants.BUTTON_WIDTH, Constants.BUTTON_HEIGHT);
 		tryAgainButton.addPadding(100, 0, 0, 0);
 
-		bustLabel = new Label("Bust", 600, 0, 35);
+		dealerWinsLabel = new Label("Dealer Wins!", 600, 0, 35);
+		playerWinsLabel = new Label("Player Wins!", 600, 0, 35);
 
 		handleClick(game, handler);
 	}
@@ -59,9 +55,8 @@ public class GameScreen implements Screen {
 		});
 
 		hitButton.setOnClick(() -> {
-			card = handler.pickCard(ID.Player);
-			playerScore += card.getValue();
-			handler.addObject(card);
+			handler.playerTurn(playerHand);
+			System.out.println("Player score: " + playerHand.getValue());
 		});
 
 		game.addMouseListener(new MouseAdapter() {
@@ -72,16 +67,23 @@ public class GameScreen implements Screen {
 		});
 
 		standButton.setOnClick(() -> {
-			while (dealerScore <= 21) {
-				card = handler.pickCard(ID.Dealer);
-				dealerScore += card.getValue();
-				handler.addObject(card);
-				try {
-					Thread.sleep(700);
-				} catch (InterruptedException e1) {
-					e1.printStackTrace();
-				}
+			if (playerHand.isBust()) {
+				winner = WinningConditions.dealerWins;
+				return;
 			}
+
+			handler.dealerTurn(dealerHand);
+			System.out.println("Dealer score: " + dealerHand.getValue());
+
+			if (handler.determineWinner(playerHand, dealerHand) ==  WinningConditions.playerWins) {
+				winner = WinningConditions.playerWins;
+				System.out.println("Player wins!");
+			}
+			else {
+				winner = WinningConditions.dealerWins;
+				System.out.println("Dealer wins!");
+			}
+
 		});
 
 		game.addMouseListener(new MouseAdapter() {
@@ -91,21 +93,22 @@ public class GameScreen implements Screen {
 			}
 		});
 
-		tryAgainButton.setOnClick(() -> {
-			game.restart();
-		});
-
+		tryAgainButton.setOnClick(game::restart);
 	}
 
 	@Override
 	public void render(Game game, Graphics g, Handler handler) {
 
-		if (playerScore > 21) {
+		if (winner == WinningConditions.dealerWins) {
 			tryAgainButton.render(g, Color.green);
-
-			bustLabel.center(g, Coordinates.WIDTH, Coordinates.HEIGHT);
-			bustLabel.render(g);
-		} else {
+			dealerWinsLabel.center(g, Coordinates.WIDTH, Coordinates.HEIGHT);
+			dealerWinsLabel.render(g);
+		}else if (winner == WinningConditions.playerWins) {
+			tryAgainButton.render(g, Color.green);
+			playerWinsLabel.render(g);
+		}
+		//no winners
+		else {
 			hitButton.render(g, Color.green);
 			standButton.render(g, Color.red);
 		}

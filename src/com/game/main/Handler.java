@@ -6,6 +6,7 @@ import java.nio.file.Paths;
 import java.util.HashMap;
 import java.util.LinkedList;
 import java.util.Random;
+import java.util.concurrent.TimeUnit;
 
 import utils.Constants;
 
@@ -121,12 +122,43 @@ public class Handler {
 		dealerPosY = 150;
 	}
 
-	public int determineWinner(int playerScore, int dealerScore) {
-		if (playerScore >= dealerScore || playerScore == 21) {
-			return Constants.PLAYER_WINS;
+	public WinningConditions determineWinner(Hand playerHand, Hand dealerHand) {
+		if (playerHand.getValue() >= dealerHand.getValue() || playerHand.getValue() == 21 && !playerHand.isBust()) {
+			return WinningConditions.playerWins;
 		} else {
-			return Constants.DEALER_WINS;
+			return WinningConditions.dealerWins;
 		}
+	}
+
+	public boolean shouldDealerHit(Hand dealerHand, boolean hitOnSoft17) {
+		int value = dealerHand.getValue();
+		boolean isSoft = dealerHand.isSoft();
+
+		if (hitOnSoft17) {
+			return value < 17 || (value == 17 && isSoft);
+		} else {
+			return value < 17;
+		}
+	}
+
+	public void playerTurn(Hand playerHand) {
+		Card card = this.pickCard(ID.Player);
+		playerHand.addCard(card);
+		this.addObject(card);
+	}
+
+	public void dealerTurn(Hand dealerHand) {
+		while (shouldDealerHit(dealerHand, true)) {
+			Card card = this.pickCard(ID.Dealer);
+			dealerHand.addCard(card);
+			this.addObject(card);
+			try {
+				TimeUnit.MILLISECONDS.sleep(600);
+			} catch (InterruptedException e) {
+				e.printStackTrace();
+			}
+		}
+
 	}
 
 }
