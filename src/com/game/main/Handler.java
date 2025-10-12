@@ -123,14 +123,24 @@ public class Handler {
 	}
 
 	public WinningConditions determineWinner(Hand playerHand, Hand dealerHand) {
-		if (playerHand.getValue() >= dealerHand.getValue() || playerHand.getValue() == 21 && !playerHand.isBust()) {
-			return WinningConditions.playerWins;
-		} else {
+		int playerValue = playerHand.getValue();
+		int dealerValue = dealerHand.getValue();
+
+		if (playerHand.isBust()) {
 			return WinningConditions.dealerWins;
+		} else if (dealerHand.isBust()) {
+			return WinningConditions.playerWins;
+		} else if (playerValue > dealerValue) {
+			return WinningConditions.playerWins;
+		} else if (dealerValue > playerValue) {
+			return WinningConditions.dealerWins;
+		} else {
+			// TIED GAME
+			return WinningConditions.playerWins;
 		}
 	}
 
-	public boolean shouldDealerHit(Hand dealerHand, boolean hitOnSoft17) {
+	private static boolean shouldDealerHit(Hand dealerHand, boolean hitOnSoft17) {
 		int value = dealerHand.getValue();
 		boolean isSoft = dealerHand.isSoft();
 

@@ -5,33 +5,58 @@ import java.util.ArrayList;
 public class Hand {
     private ID id;
     private ArrayList<GameObject> cards;
-    private int totalValue;
 
     public Hand(ID id) {
         this.id = id;
         this.cards = new ArrayList<>();
-        totalValue = 0;
-    }
-
-    public int getValue() {
-        return totalValue;
     }
 
     public void addCard(GameObject card) {
         cards.add(card);
-        totalValue += card.getValue();
     }
 
-    public boolean isSoft () {
+    public int getValue() {
+        int total = 0;
+        int aceCount = 0;
+
         for (GameObject card : cards) {
-            if (card.getValue() == 1) {
-                return true;
+            int value = card.getValue();
+            if (card.isAce()) {
+                aceCount++;
+                value = 11;
             }
+            total += value;
         }
-        return false;
+
+        // If total > 21, reduce some Aces from 11 to 1 until safe or no Aces left
+        while (total > 21 && aceCount > 0) {
+            total -= 10;
+            aceCount--;
+        }
+
+        return total;
+    }
+
+    public boolean isSoft() {
+        int total = 0;
+        int aceCount = 0;
+
+        for (GameObject card : cards) {
+            int value = card.getValue();
+            if (card.isAce()) {
+                aceCount++;
+                value = 11;
+            }
+            total += value;
+        }
+        return aceCount > 0 && total <= 21;
     }
 
     public boolean isBust() {
-        return this.getValue() > 21;
+        return getValue() > 21;
+    }
+
+    public ArrayList<GameObject> getCards() {
+        return cards;
     }
 }

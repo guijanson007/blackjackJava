@@ -63,6 +63,8 @@ public abstract class GameObject {
 		return this.value;
 	}
 
+	public void setValue(int value) {this.value = value;}
+
 	public String getSuit() {
 		return this.suit;
 	}
@@ -70,4 +72,8 @@ public abstract class GameObject {
 	public abstract void tick();
 
 	public abstract void render(Graphics g);
+
+	public boolean isAce() {
+		return this.value == 1;
+	}
 }

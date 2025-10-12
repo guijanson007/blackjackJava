@@ -47,10 +47,9 @@ public class Game extends Canvas implements Runnable {
 	public void restart() {
 		// If you have a deck or other systems:
 		handler.resetDeck();
-
+		window.repaint();
 		// Go back to initial screen
 		setScreen(new InitialScreen(this, handler));
-		window.repaint();
 	}
 
 	public void run() {

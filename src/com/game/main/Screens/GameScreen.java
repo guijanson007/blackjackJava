@@ -114,7 +114,6 @@ public class GameScreen implements Screen {
 		}
 
 		handler.render(g);
-
 	}
 
 }
