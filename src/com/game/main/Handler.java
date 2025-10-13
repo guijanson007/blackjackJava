@@ -117,10 +117,10 @@ public class Handler {
 		int playerValue = playerHand.getValue();
 		int dealerValue = dealerHand.getValue();
 
-		if (playerHand.isBust()) {
-			return WinningConditions.dealerWins;
-		} else if (dealerHand.isBust()) {
+		if (dealerHand.isBust()) {
 			return WinningConditions.playerWins;
+		} else if (playerHand.isBust()) {
+			return WinningConditions.dealerWins;
 		} else if (playerValue > dealerValue) {
 			return WinningConditions.playerWins;
 		} else if (dealerValue > playerValue) {
