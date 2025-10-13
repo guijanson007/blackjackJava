@@ -113,15 +113,6 @@ public class Handler {
 		return null;
 	}
 
-	public void resetDeck() {
-		drawnCards.clear();
-		gameObjects.clear();
-		playerPosX = 10;
-		playerPosY = 0;
-		dealerPosX = 10;
-		dealerPosY = 150;
-	}
-
 	public WinningConditions determineWinner(Hand playerHand, Hand dealerHand) {
 		int playerValue = playerHand.getValue();
 		int dealerValue = dealerHand.getValue();

@@ -15,9 +15,6 @@ import utils.MyButton;
 public class GameScreen implements Screen {
 	MyButton hitButton;
 	MyButton standButton;
-	MyButton tryAgainButton;
-	Label dealerWinsLabel;
-	Label playerWinsLabel;
 	Card card;
 	Hand playerHand = new Hand(ID.Player);
 	Hand dealerHand = new Hand(ID.Dealer);
@@ -29,12 +26,6 @@ public class GameScreen implements Screen {
 
 		standButton = new MyButton("Stand", Constants.BUTTON_WIDTH, Constants.BUTTON_HEIGHT);
 		standButton.addPadding(100, 0, 0, 100);
-
-		tryAgainButton = new MyButton("Try Again", Constants.BUTTON_WIDTH, Constants.BUTTON_HEIGHT);
-		tryAgainButton.addPadding(100, 0, 0, 0);
-
-		dealerWinsLabel = new Label("Dealer Wins!", 600, 0, 35);
-		playerWinsLabel = new Label("Player Wins!", 600, 0, 35);
 
 		handleClick(game, handler);
 	}
@@ -70,9 +61,9 @@ public class GameScreen implements Screen {
 		});
 
 		standButton.setOnClick(() -> {
+			//immediately stop if player busted
 			if (playerHand.isBust()) {
 				winner = WinningConditions.dealerWins;
-				return;
 			}
 
 			handler.dealerTurn(dealerHand);
@@ -86,36 +77,14 @@ public class GameScreen implements Screen {
 				winner = WinningConditions.dealerWins;
 				System.out.println("Dealer wins!");
 			}
-
+			game.setScreen(new EndScreen(game, handler, winner));
 		});
-
-		game.addMouseListener(new MouseAdapter() {
-			@Override
-			public void mousePressed(MouseEvent e) {
-				tryAgainButton.handleClick(e.getX(), e.getY());
-			}
-		});
-
-		tryAgainButton.setOnClick(game::restart);
 	}
 
 	@Override
 	public void render(Game game, Graphics g, Handler handler) {
-
-		if (winner == WinningConditions.dealerWins) {
-			tryAgainButton.render(g, Color.green);
-			dealerWinsLabel.center(g, Coordinates.WIDTH, Coordinates.HEIGHT);
-			dealerWinsLabel.render(g);
-		}else if (winner == WinningConditions.playerWins) {
-			tryAgainButton.render(g, Color.green);
-			playerWinsLabel.render(g);
-		}
-		//no winners
-		else {
-			hitButton.render(g, Color.green);
-			standButton.render(g, Color.red);
-		}
-
+		hitButton.render(g, Color.green);
+		standButton.render(g, Color.red);
 		handler.render(g);
 	}
 
